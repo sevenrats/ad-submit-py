@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools >= 61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ad-submit"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    # The MS-WCCE / DCOM request protocol is vendored into this package (see
+    # adsubmit/adcs/wcce.py, adapted from Certipy).  PEM<->DER conversion is done
+    # with the standard library (adsubmit/adcs/pem.py), so impacket is the only
+    # third-party runtime dependency (it pulls in pycryptodomex for its Kerberos
+    # crypto).
+    "impacket >= 0.12",
+]
+description = "A certmonger submission helper that enrolls against AD CS over RPC/DCOM (MS-WCCE)."
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+keywords = ["certmonger", "adcs", "ms-wcce", "icertrequestd", "dcom"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Topic :: System :: Systems Administration",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+[project.scripts]
+# certmonger expects to invoke the helper as 'ad-submit'.  pip generates this
+# launcher; symlink/copy it into certmonger's libexec dir (see README).
+ad-submit = "ad_submit:cli"
+
+[tool.setuptools]
+# Flat layout: the top-level ad_submit entry module plus the adsubmit package.
+py-modules = ["ad_submit"]
+
+[tool.setuptools.packages.find]
+include = ["adsubmit*"]
