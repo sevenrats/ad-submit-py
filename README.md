@@ -76,7 +76,7 @@ adsubmit/
 
 ## Requirements
 
-- Python 3.12+
+- Python 3.9+
 - [`impacket`](https://pypi.org/project/impacket/) (DCOM/RPC transport + Kerberos)
 - [`cryptography`](https://pypi.org/project/cryptography/) (CSR/certificate handling)
 - certmonger on the host
